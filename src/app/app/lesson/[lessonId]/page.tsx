@@ -130,9 +130,9 @@ function GenericLessonRoute({ lessonId }: { lessonId: string }) {
     const perfect = wrongAnswers.length === 0;
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-400 to-blue-500 flex flex-col items-center justify-center p-6 text-white text-center">
-        <div className="text-9xl mb-6 animate-bounce">{perfect ? "🏆" : "🎉"}</div>
-        <h1 className="text-4xl font-black mb-2">כָּל הַכָּבוֹד!</h1>
-        <p className="text-xl text-white/90 mb-8">סִיַּמְתֶּם אֶת הַשִּׁיעוּר</p>
+        <div className="text-8xl sm:text-9xl mb-6 animate-bounce">{perfect ? "🏆" : "🎉"}</div>
+        <h1 className="text-3xl sm:text-4xl font-black mb-2">כָּל הַכָּבוֹד!</h1>
+        <p className="text-lg sm:text-xl text-white/90 mb-8">סִיַּמְתֶּם אֶת הַשִּׁיעוּר</p>
         <div className="bg-white/20 backdrop-blur rounded-3xl p-6 mb-8 w-full max-w-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="font-bold">XP שֶׁנִּצְבְּרוּ</span>
@@ -182,10 +182,12 @@ function GenericLessonRoute({ lessonId }: { lessonId: string }) {
 
   return (
     <div className="min-h-screen bg-[#fffbf5] flex flex-col">
-      <div className="bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3">
+      {/* Progress bar header */}
+      <div className="bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3 header-safe">
         <button
           onClick={() => router.push("/app")}
-          className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-xl hover:bg-gray-100 text-xl leading-none"
+          className="text-gray-400 hover:text-gray-600 transition-colors p-2 rounded-xl hover:bg-gray-100 text-xl leading-none tap-target flex items-center justify-center"
+          aria-label="חזרה"
         >
           ✕
         </button>
@@ -208,7 +210,7 @@ function GenericLessonRoute({ lessonId }: { lessonId: string }) {
         </span>
       </div>
 
-      <div className="flex-1 px-4 py-8 max-w-lg mx-auto w-full">
+      <div className="flex-1 px-4 py-6 sm:py-8 max-w-lg mx-auto w-full">
         <QuestionCard
           question={currentQuestion}
           selectedAnswer={selectedAnswer}
@@ -217,9 +219,10 @@ function GenericLessonRoute({ lessonId }: { lessonId: string }) {
         />
       </div>
 
+      {/* Sticky bottom action bar */}
       <div
         className={[
-          "px-4 pb-8 pt-5 transition-colors duration-300",
+          "px-4 pt-5 transition-colors duration-300 pb-safe",
           isCorrect ? "bg-green-50 border-t-2 border-green-200" : "",
           isWrong ? "bg-red-50 border-t-2 border-red-200" : "border-t border-gray-100 bg-white",
         ].join(" ")}

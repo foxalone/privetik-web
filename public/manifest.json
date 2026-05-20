@@ -1,0 +1,27 @@
+{
+  "name": "Privetik",
+  "short_name": "Privetik",
+  "description": "רוסית לילדים — לומדים לקרוא דרך אותיות, הברות ומשחקים",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffbf5",
+  "theme_color": "#3B82F6",
+  "orientation": "portrait-primary",
+  "lang": "he",
+  "dir": "rtl",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/api/icon?size=192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/api/icon?size=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

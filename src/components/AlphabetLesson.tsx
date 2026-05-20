@@ -144,10 +144,10 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
   if (stepIndex >= TOTAL_STEPS) {
     const perfect = hearts === 3;
     return (
-      <div className="min-h-screen bg-gradient-to-br from-yellow-400 via-orange-400 to-pink-400 flex flex-col items-center justify-center p-6 text-white text-center">
-        <div className="text-8xl mb-4 animate-bounce">{perfect ? "🏆" : "🎉"}</div>
-        <h1 className="text-4xl font-black mb-2">כָּל הַכָּבוֹד!</h1>
-        <p className="text-xl text-white/90 mb-3">לְמַדְתֶּם אֶת הָאוֹת</p>
+      <div className="min-h-screen bg-gradient-to-br from-yellow-400 via-orange-400 to-pink-400 flex flex-col items-center justify-center p-6 pb-safe text-white text-center">
+        <div className="text-7xl sm:text-8xl mb-4 animate-bounce">{perfect ? "🏆" : "🎉"}</div>
+        <h1 className="text-3xl sm:text-4xl font-black mb-2">כָּל הַכָּבוֹד!</h1>
+        <p className="text-lg sm:text-xl text-white/90 mb-3">לְמַדְתֶּם אֶת הָאוֹת</p>
         <div className="flex items-end justify-center gap-3 mb-8">
           <span className="text-7xl font-black leading-none" dir="ltr">
             {letter.uppercase}
@@ -211,10 +211,10 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
   return (
     <div className="min-h-screen bg-[#fffbf5] flex flex-col">
       {/* Top bar */}
-      <div className="bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3">
+      <div className="bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3 header-safe">
         <button
           onClick={() => router.push("/app")}
-          className="text-gray-400 hover:text-gray-600 transition-colors p-1.5 rounded-xl hover:bg-gray-100 text-xl leading-none"
+          className="text-gray-400 hover:text-gray-600 transition-colors p-2 rounded-xl hover:bg-gray-100 text-xl leading-none tap-target flex items-center justify-center"
           aria-label="חזרה לדף הראשי"
         >
           🏠
@@ -240,7 +240,7 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
       </div>
 
       {/* Content */}
-      <div className="flex-1 px-4 py-8 max-w-lg mx-auto w-full overflow-y-auto">
+      <div className="flex-1 px-4 py-6 sm:py-8 max-w-lg mx-auto w-full overflow-y-auto">
         {/* ── Step 0: Intro ── */}
         {stepIndex === 0 && (
           <div className="space-y-5">
@@ -249,20 +249,20 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
             </h2>
 
             {/* Big letter card */}
-            <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl p-8 text-white text-center shadow-lg">
-              <div className="flex items-end justify-center gap-5 mb-5">
-                <span className="text-8xl font-black leading-none" dir="ltr">
+            <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl p-6 sm:p-8 text-white text-center shadow-lg">
+              <div className="flex items-end justify-center gap-4 sm:gap-5 mb-4 sm:mb-5">
+                <span className="text-7xl sm:text-8xl font-black leading-none" dir="ltr">
                   {letter.uppercase}
                 </span>
-                <span className="text-5xl font-black opacity-70 leading-none pb-1" dir="ltr">
+                <span className="text-4xl sm:text-5xl font-black opacity-70 leading-none pb-1" dir="ltr">
                   {letter.lowercase}
                 </span>
               </div>
-              <div className="flex items-center justify-center gap-3">
-                <span className="text-2xl font-bold">{letter.pronunciationHe}</span>
+              <div className="flex items-center justify-center gap-3 flex-wrap">
+                <span className="text-xl sm:text-2xl font-bold">{letter.pronunciationHe}</span>
                 <button
                   onClick={() => speakRussian(letter.speechText)}
-                  className="bg-white/20 hover:bg-white/35 active:scale-95 rounded-2xl px-4 py-2 text-sm font-bold transition-all flex items-center gap-1.5"
+                  className="bg-white/20 hover:bg-white/35 active:scale-95 rounded-2xl px-4 py-2 text-sm font-bold transition-all flex items-center gap-1.5 tap-target"
                 >
                   🔊 שְׁמַע
                 </button>
@@ -311,7 +311,7 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
                       onClick={() => speakRussian(syl.text)}
                       dir="ltr"
                       className={[
-                        "text-2xl font-black px-6 py-3 rounded-2xl border-2 active:scale-95 transition-all",
+                        "text-2xl font-black px-6 py-3 rounded-2xl border-2 active:scale-95 transition-all tap-target",
                         SYLLABLE_COLORS[i % SYLLABLE_COLORS.length],
                       ].join(" ")}
                     >
@@ -382,7 +382,7 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
                   disabled={showResult}
                   dir="ltr"
                   className={[
-                    "p-5 rounded-2xl font-black text-3xl transition-all duration-150 active:scale-95 focus:outline-none",
+                    "p-4 sm:p-5 min-h-[64px] rounded-2xl font-black text-3xl transition-all duration-150 active:scale-95 focus:outline-none",
                     optionClass(syl, correctAnswer, selected, showResult),
                     showResult ? "cursor-default" : "cursor-pointer",
                   ].join(" ")}
@@ -421,7 +421,7 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
                   disabled={showResult}
                   dir="ltr"
                   className={[
-                    "p-5 rounded-2xl font-black text-5xl transition-all duration-150 active:scale-95 focus:outline-none",
+                    "p-4 sm:p-5 min-h-[72px] rounded-2xl font-black text-5xl transition-all duration-150 active:scale-95 focus:outline-none",
                     optionClass(opt, correctAnswer, selected, showResult),
                     showResult ? "cursor-default" : "cursor-pointer",
                   ].join(" ")}
@@ -472,7 +472,7 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
                   disabled={showResult}
                   dir="ltr"
                   className={[
-                    "p-4 rounded-2xl font-bold text-lg transition-all duration-150 active:scale-95 focus:outline-none",
+                    "p-4 min-h-[64px] rounded-2xl font-bold text-lg transition-all duration-150 active:scale-95 focus:outline-none",
                     optionClass(word, correctAnswer, selected, showResult),
                     showResult ? "cursor-default" : "cursor-pointer",
                   ].join(" ")}
@@ -508,7 +508,7 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
                   disabled={showResult}
                   dir="ltr"
                   className={[
-                    "p-4 rounded-2xl font-bold text-lg transition-all duration-150 active:scale-95 focus:outline-none",
+                    "p-4 min-h-[64px] rounded-2xl font-bold text-lg transition-all duration-150 active:scale-95 focus:outline-none",
                     optionClass(word, correctAnswer, selected, showResult),
                     showResult ? "cursor-default" : "cursor-pointer",
                   ].join(" ")}
@@ -524,7 +524,7 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
       {/* Bottom action bar */}
       <div
         className={[
-          "px-4 pb-8 pt-5 transition-colors duration-300",
+          "px-4 pt-5 pb-safe transition-colors duration-300",
           answerState === "correct"
             ? "bg-green-50 border-t-2 border-green-200"
             : answerState === "wrong"

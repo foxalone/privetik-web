@@ -14,7 +14,7 @@ export default function AlphabetCard({ letter, isNext = false }: AlphabetCardPro
   const inner = (
     <div
       className={[
-        "relative rounded-2xl p-3 text-center border-2 transition-all duration-200 select-none",
+        "relative rounded-2xl p-2.5 sm:p-3 text-center border-2 transition-all duration-200 select-none min-h-[76px] flex flex-col items-center justify-center",
         letter.isCompleted
           ? "bg-green-50 border-green-300"
           : letter.unlocked && isNext
@@ -39,14 +39,14 @@ export default function AlphabetCard({ letter, isNext = false }: AlphabetCardPro
       )}
 
       {/* Emoji */}
-      <div className={`text-2xl mb-1 ${locked ? "opacity-30 grayscale" : ""}`}>
+      <div className={`text-xl sm:text-2xl mb-0.5 ${locked ? "opacity-30 grayscale" : ""}`}>
         {locked ? "🔒" : letter.emoji}
       </div>
 
       {/* Uppercase letter */}
       <div
         className={[
-          "text-3xl font-black leading-tight",
+          "text-2xl sm:text-3xl font-black leading-tight",
           letter.isCompleted
             ? "text-green-600"
             : letter.unlocked
@@ -60,7 +60,7 @@ export default function AlphabetCard({ letter, isNext = false }: AlphabetCardPro
 
       {/* Lowercase */}
       <div
-        className={`text-lg font-bold leading-none mb-1 ${locked ? "text-gray-200" : "text-gray-400"}`}
+        className={`text-base font-bold leading-none mb-0.5 ${locked ? "text-gray-200" : "text-gray-400"}`}
         dir="ltr"
       >
         {letter.lowercase}
@@ -68,7 +68,7 @@ export default function AlphabetCard({ letter, isNext = false }: AlphabetCardPro
 
       {/* Pronunciation */}
       <div
-        className={`text-[11px] font-bold leading-snug ${locked ? "text-gray-200" : "text-gray-500"}`}
+        className={`text-[10px] sm:text-[11px] font-bold leading-snug ${locked ? "text-gray-200" : "text-gray-500"}`}
       >
         {locked ? "🔒" : letter.pronunciationHe}
       </div>

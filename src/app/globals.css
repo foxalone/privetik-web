@@ -6,17 +6,47 @@
   html {
     direction: rtl;
     font-family: var(--font-heebo), system-ui, sans-serif;
+    overflow-x: hidden;
   }
 
   body {
     background-color: #fffbf5;
     color: #1f2937;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    /* Use dynamic viewport height for PWA/mobile */
+    min-height: 100dvh;
+  }
+
+  /* Remove blue flash on tap for all interactive elements */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Sticky header safe-area — pads header content below the notch */
+  .header-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Bottom action bar safe-area */
+  .pb-safe {
+    padding-bottom: max(2rem, calc(1.5rem + env(safe-area-inset-bottom)));
+  }
+
+  /* Minimum touch target helper */
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
   }
 }
