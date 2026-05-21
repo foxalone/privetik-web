@@ -2,11 +2,10 @@ export function speakRussian(text: string): void {
   if (typeof window === "undefined") return;
   if (!("speechSynthesis" in window)) return;
 
-  // Single uppercase Cyrillic → TTS announces "capital letter X".
-  // Lowercase single-char vowels like "а", "и", "о" are real Russian words
-  // and are read phonetically by the engine.
+  // Uppercase Cyrillic causes TTS to spell out letters individually.
+  // Lowercase is read phonetically, which is correct for syllables and words.
   const input = text.trim();
-  const speech = /^[А-ЯЁ]$/u.test(input) ? input.toLowerCase() : input;
+  const speech = /^[А-ЯЁ]+$/u.test(input) ? input.toLowerCase() : input;
 
   const utterance = new SpeechSynthesisUtterance(speech);
   utterance.lang = "ru-RU";

@@ -143,6 +143,7 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
   /* ── Complete ── */
   if (stepIndex >= TOTAL_STEPS) {
     const perfect = hearts === 3;
+    const nextLetter = ALPHABET.find((l) => l.order === letter.order + 1) ?? null;
     return (
       <div className="min-h-screen bg-gradient-to-br from-yellow-400 via-orange-400 to-pink-400 flex flex-col items-center justify-center p-6 pb-safe text-white text-center">
         <div className="text-7xl sm:text-8xl mb-4 animate-bounce">{perfect ? "🏆" : "🎉"}</div>
@@ -185,6 +186,19 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
         </div>
 
         <div className="flex flex-col gap-3 w-full max-w-xs">
+          {nextLetter && (
+            <Button
+              onClick={() => router.push(`/app/lesson/${nextLetter.id}`)}
+              variant="primary"
+              size="lg"
+              fullWidth
+            >
+              ✨ לְאוֹת הַבָּאָה:{" "}
+              <span dir="ltr" className="font-black">
+                {nextLetter.uppercase}
+              </span>
+            </Button>
+          )}
           <Button onClick={() => router.push("/app")} variant="success" size="lg" fullWidth>
             🏠 חֲזָרָה לְדַשְׁבּוֹרְד
           </Button>
@@ -240,59 +254,59 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
       </div>
 
       {/* Content */}
-      <div className="flex-1 px-4 py-6 sm:py-8 max-w-lg mx-auto w-full overflow-y-auto">
+      <div className={`flex-1 px-4 max-w-lg mx-auto w-full overflow-y-auto ${stepIndex === 0 ? "py-3" : "py-6 sm:py-8"}`}>
         {/* ── Step 0: Intro ── */}
         {stepIndex === 0 && (
-          <div className="space-y-5">
-            <h2 className="text-xl font-black text-gray-700 text-center">
+          <div className="space-y-3">
+            <h2 className="text-base font-black text-gray-700 text-center">
               הַכִּירוּ אֶת הָאוֹת הַחֲדָשָׁה!
             </h2>
 
-            {/* Big letter card */}
-            <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl p-6 sm:p-8 text-white text-center shadow-lg">
-              <div className="flex items-end justify-center gap-4 sm:gap-5 mb-4 sm:mb-5">
-                <span className="text-7xl sm:text-8xl font-black leading-none" dir="ltr">
+            {/* Compact letter card — centered */}
+            <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl px-5 py-4 text-white shadow-lg text-center">
+              <div className="flex items-end justify-center gap-3 mb-2">
+                <span className="text-6xl font-black leading-none" dir="ltr">
                   {letter.uppercase}
                 </span>
-                <span className="text-4xl sm:text-5xl font-black opacity-70 leading-none pb-1" dir="ltr">
+                <span className="text-3xl font-black opacity-70 leading-none pb-1" dir="ltr">
                   {letter.lowercase}
                 </span>
               </div>
               <div className="flex items-center justify-center gap-3 flex-wrap">
-                <span className="text-xl sm:text-2xl font-bold">{letter.pronunciationHe}</span>
+                <span className="text-lg font-bold">{letter.pronunciationHe}</span>
                 <button
                   onClick={() => speakRussian(letter.speechText)}
-                  className="bg-white/20 hover:bg-white/35 active:scale-95 rounded-2xl px-4 py-2 text-sm font-bold transition-all flex items-center gap-1.5 tap-target"
+                  className="bg-white/20 hover:bg-white/35 active:scale-95 rounded-xl px-3 py-1.5 text-sm font-bold transition-all flex items-center gap-1.5"
                 >
                   🔊 שְׁמַע
                 </button>
               </div>
             </div>
 
-            {/* Example words grid */}
+            {/* Example words grid — compact horizontal rows */}
             <div>
-              <p className="text-[11px] font-black text-gray-400 mb-3 text-center tracking-widest uppercase">
+              <p className="text-[10px] font-black text-gray-400 mb-2 text-center tracking-widest uppercase">
                 מִילִּים לְדֻגְמָה
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2">
                 {letter.examples.map((ex) => (
                   <div
                     key={ex.word}
-                    className="bg-white rounded-2xl p-4 border-2 border-yellow-200 shadow-sm flex flex-col gap-1"
+                    className="bg-white rounded-xl p-3 border-2 border-yellow-200 shadow-sm flex flex-col gap-1"
                   >
-                    <div className="text-3xl leading-none">{ex.emoji}</div>
-                    <div className="text-xl font-black text-gray-800 leading-tight" dir="ltr">
+                    <div className="flex items-center justify-between">
+                      <span className="text-2xl leading-none">{ex.emoji}</span>
+                      <button
+                        onClick={() => speakRussian(ex.word)}
+                        className="bg-yellow-100 hover:bg-yellow-200 active:scale-95 text-yellow-700 rounded-lg px-2 py-1 text-xs font-bold transition-all"
+                      >
+                        🔊
+                      </button>
+                    </div>
+                    <div className="text-base font-black text-gray-800 leading-tight" dir="ltr">
                       {ex.word}
                     </div>
-                    <div className="text-gray-500 text-sm font-medium leading-tight">
-                      {ex.meaningHe}
-                    </div>
-                    <button
-                      onClick={() => speakRussian(ex.word)}
-                      className="mt-1 self-start bg-yellow-100 hover:bg-yellow-200 active:scale-95 text-yellow-700 rounded-xl px-3 py-1 text-xs font-bold transition-all"
-                    >
-                      🔊 שְׁמַע
-                    </button>
+                    <div className="text-gray-500 text-xs leading-tight">{ex.meaningHe}</div>
                   </div>
                 ))}
               </div>
@@ -301,17 +315,17 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
             {/* Syllable blocks */}
             {letter.syllables.length > 0 && (
               <div>
-                <p className="text-[11px] font-black text-gray-400 mb-3 text-center tracking-widest uppercase">
+                <p className="text-[10px] font-black text-gray-400 mb-2 text-center tracking-widest uppercase">
                   הַהֲבָרוֹת שֶׁלִּי
                 </p>
-                <div className="flex flex-wrap gap-2.5 justify-center">
+                <div className="flex flex-wrap gap-2 justify-center">
                   {letter.syllables.map((syl, i) => (
                     <button
                       key={syl.text}
                       onClick={() => speakRussian(syl.text)}
                       dir="ltr"
                       className={[
-                        "text-2xl font-black px-6 py-3 rounded-2xl border-2 active:scale-95 transition-all tap-target",
+                        "text-xl font-black px-5 py-2 rounded-xl border-2 active:scale-95 transition-all",
                         SYLLABLE_COLORS[i % SYLLABLE_COLORS.length],
                       ].join(" ")}
                     >
@@ -322,10 +336,10 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
               </div>
             )}
 
-            {/* Reading words — what kids can already read after this lesson */}
+            {/* Reading words */}
             {letter.readingWords.length > 0 && (
               <div>
-                <p className="text-[11px] font-black text-green-500 mb-3 text-center tracking-widest uppercase">
+                <p className="text-[10px] font-black text-green-500 mb-2 text-center tracking-widest uppercase">
                   ✨ כְּבָר יְכוֹלִים לִקְרֹא!
                 </p>
                 <div className="flex flex-wrap gap-2 justify-center">
@@ -333,11 +347,11 @@ export default function AlphabetLesson({ letter, onComplete }: Props) {
                     <button
                       key={w.word}
                       onClick={() => speakRussian(w.word)}
-                      className="bg-green-50 border-2 border-green-300 rounded-2xl px-4 py-2.5 flex items-center gap-2.5 active:scale-95 transition-all"
+                      className="bg-green-50 border-2 border-green-300 rounded-xl px-3 py-2 flex items-center gap-2 active:scale-95 transition-all"
                     >
-                      <span className="text-2xl">{w.emoji}</span>
+                      <span className="text-xl">{w.emoji}</span>
                       <div className="text-right">
-                        <div className="font-black text-green-700 text-lg leading-tight" dir="ltr">
+                        <div className="font-black text-green-700 text-base leading-tight" dir="ltr">
                           {w.word}
                         </div>
                         <div className="text-xs text-gray-500 leading-tight">{w.meaningHe}</div>
